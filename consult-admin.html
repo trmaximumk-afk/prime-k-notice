@@ -629,7 +629,7 @@
         </div>
       </div>
       <h1>1:1 상담 예약 현황</h1>
-      <p class="sub" id="periodSub">7월 7일(화) ~ 9일(목) · 10타임</p>
+      <p class="sub" id="periodSub">10월 10일(토) · 8타임</p>
     </header>
 
     <main class="content">
@@ -727,21 +727,27 @@ const SESSION_KEY = 'consult_admin_unlocked';
 // 슬롯 설정 (booking 페이지와 동일 — 시즌 날짜는 notice.json이 주입, 아래는 폴백)
 // ==============================================================
 let SLOT_DATES = {
-  tue: '20260707',
-  wed: '20260708',
-  thu: '20260709'
+  sat: '20261010'
 };
 // 요일마다 열리는 타임이 다름 → 각 날짜에 timeIds 지정
 let DAYS = [
-  { id: 'tue', name: '화요일', short: '화', date: '7월 7일', timeIds: ['1900', '1950', '2040', '2130'] },
-  { id: 'wed', name: '수요일', short: '수', date: '7월 8일', timeIds: ['1900', '1950', '2040', '2130'] },
-  { id: 'thu', name: '목요일', short: '목', date: '7월 9일', timeIds: ['1900', '2040'] }
+  { id: 'sat', name: '토요일', short: '토', date: '10월 10일',
+    timeIds: ['0840', '0930', '1020', '1110', '1940', '2030', '2120', '2210'] }
 ];
+// 지난 시즌 예약 기록 표시를 위해 옛 타임도 지우지 않는다 (booking과 동일 목록)
 const TIMES = [
+  { id: '0840', start: '08:40', end: '09:30', label: '오전 1타임' },
+  { id: '0930', start: '09:30', end: '10:20', label: '오전 2타임' },
+  { id: '1020', start: '10:20', end: '11:10', label: '오전 3타임' },
+  { id: '1110', start: '11:10', end: '12:00', label: '오전 4타임' },
   { id: '1900', start: '19:00', end: '19:50', label: '1타임' },
   { id: '1950', start: '19:50', end: '20:40', label: '2타임' },
   { id: '2040', start: '20:40', end: '21:30', label: '3타임' },
-  { id: '2130', start: '21:30', end: '22:20', label: '4타임' }
+  { id: '2130', start: '21:30', end: '22:20', label: '4타임' },
+  { id: '1940', start: '19:40', end: '20:30', label: '저녁 1타임' },
+  { id: '2030', start: '20:30', end: '21:20', label: '저녁 2타임' },
+  { id: '2120', start: '21:20', end: '22:10', label: '저녁 3타임' },
+  { id: '2210', start: '22:10', end: '23:00', label: '저녁 4타임' }
 ];
 let TOTAL_SLOTS = DAYS.reduce((sum, d) => sum + d.timeIds.length, 0);
 
@@ -769,7 +775,7 @@ try {
         const id = 'd' + i;
         SLOT_DATES[id] = `${p[0]}${String(p[1]).padStart(2, '0')}${String(p[2]).padStart(2, '0')}`;
         DAYS.push({ id, name: dow + '요일', short: dow, date: `${p[1]}월 ${p[2]}일`,
-                    timeIds: d.times.filter(t => TIMES.some(x => x.id === t)) });
+                    timeIds: d.times.filter(t => TIMES.some(x => x.id === t)).sort() });
       });
       TOTAL_SLOTS = DAYS.reduce((sum, d) => sum + d.timeIds.length, 0);
       const f = DAYS[0], l = DAYS[DAYS.length - 1];

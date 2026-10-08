@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1a2744">
 <meta property="og:type" content="website">
 <meta property="og:title" content="프라임K수학 · 1:1 성적 상담 예약">
-<meta property="og:description" content="시험 후 1:1 성적 상담 · 저녁 타임 선착순 예약 · 시험 수고했어요!">
+<meta property="og:description" content="시험 후 1:1 성적 상담 · 시간 선착순 예약 · 시험 수고했어요!">
 <meta property="og:image" content="https://trmaximumk-afk.github.io/prime-k-notice/og-consult2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="프라임K수학 · 1:1 성적 상담 예약">
-<meta name="twitter:description" content="시험 후 1:1 성적 상담 · 저녁 타임 선착순 예약">
+<meta name="twitter:description" content="시험 후 1:1 성적 상담 · 시간 선착순 예약">
 <meta name="twitter:image" content="https://trmaximumk-afk.github.io/prime-k-notice/og-consult2.png">
 <title>프라임K수학 · 1:1 성적 상담 예약</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -184,6 +184,12 @@
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 10px; padding: 16px;
   }
+  .slot-part {
+    grid-column: 1 / -1;
+    font-size: 13px; font-weight: 800; color: var(--navy);
+    padding: 2px 2px 0;
+  }
+  .slot-part:not(:first-child) { margin-top: 6px; }
   .slot-btn {
     background: #fff;
     border: 2px solid var(--border);
@@ -509,7 +515,7 @@
       <span class="conn-dot connecting" id="connDot"></span>
       <span id="connText">연결중</span>
     </div>
-    <div class="badge" id="seasonBadge">2026 · 1학기 기말고사</div>
+    <div class="badge" id="seasonBadge">2026 · 2학기 중간고사</div>
     <p class="hero-brand">프라임K수학</p>
     <h1>시험 <em>수고했어요</em>!<br>1:1 성적 상담 예약</h1>
     <p class="sub">고1 · 고2 · 고3 대상</p>
@@ -533,9 +539,9 @@
       <div class="card-header"><span class="emoji">📅</span> 상담 일정</div>
       <div class="card-body">
         <p class="desc">
-          <strong id="consultPeriod">7월 7일(화) ~ 9일(목)</strong> 저녁<br>
-          1회 <strong>50분</strong> · 총 <strong>10타임</strong> 운영<br>
-          원하는 요일과 시간을 <strong>1개</strong> 선택해주세요.
+          <strong id="consultPeriod">10월 10일(토)</strong> <span id="consultParts">오전·저녁</span><br>
+          1회 <strong>50분</strong> · 총 <strong id="consultTotal">8타임</strong> 운영<br>
+          원하는 시간을 <strong>1개</strong> 선택해주세요.
         </p>
       </div>
     </div>
@@ -642,25 +648,39 @@ const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 // 시즌 날짜는 교적 대시보드 notice.json(시험 탭 → 페이지 반영)이 주입한다.
 // 아래 하드코딩 값은 notice.json이 없거나 불러오기 실패 시의 폴백.
 let SLOT_DATES = {
-  tue: '20260707',
-  wed: '20260708',
-  thu: '20260709'
+  sat: '20261010'
 };
 
 // 요일마다 열리는 타임이 다름 → 각 날짜에 timeIds 지정
 let DAYS = [
-  { id: 'tue', name: '화요일', short: '화', date: '7월 7일', timeIds: ['1900', '1950', '2040', '2130'] },
-  { id: 'wed', name: '수요일', short: '수', date: '7월 8일', timeIds: ['1900', '1950', '2040', '2130'] },
-  { id: 'thu', name: '목요일', short: '목', date: '7월 9일', timeIds: ['1900', '2040'] }
+  { id: 'sat', name: '토요일', short: '토', date: '10월 10일',
+    timeIds: ['0840', '0930', '1020', '1110', '1940', '2030', '2120', '2210'] }
 ];
 
-// 전체 타임 정의 (마스터). label은 시작시각 기준으로 표기
+// 전체 타임 정의 (마스터). 지난 시즌 예약 기록 표시를 위해 옛 타임도 지우지 않는다.
+// part: 하루에 오전·저녁이 섞이면 예약 화면에서 구분 라벨로 묶는다
 const TIMES = [
-  { id: '1900', start: '19:00', end: '19:50', label: '1타임' },
-  { id: '1950', start: '19:50', end: '20:40', label: '2타임' },
-  { id: '2040', start: '20:40', end: '21:30', label: '3타임' },
-  { id: '2130', start: '21:30', end: '22:20', label: '4타임' }
+  { id: '0840', start: '08:40', end: '09:30', label: '오전 1타임', part: '오전' },
+  { id: '0930', start: '09:30', end: '10:20', label: '오전 2타임', part: '오전' },
+  { id: '1020', start: '10:20', end: '11:10', label: '오전 3타임', part: '오전' },
+  { id: '1110', start: '11:10', end: '12:00', label: '오전 4타임', part: '오전' },
+  { id: '1900', start: '19:00', end: '19:50', label: '1타임', part: '저녁' },
+  { id: '1950', start: '19:50', end: '20:40', label: '2타임', part: '저녁' },
+  { id: '2040', start: '20:40', end: '21:30', label: '3타임', part: '저녁' },
+  { id: '2130', start: '21:30', end: '22:20', label: '4타임', part: '저녁' },
+  { id: '1940', start: '19:40', end: '20:30', label: '저녁 1타임', part: '저녁' },
+  { id: '2030', start: '20:30', end: '21:20', label: '저녁 2타임', part: '저녁' },
+  { id: '2120', start: '21:20', end: '22:10', label: '저녁 3타임', part: '저녁' },
+  { id: '2210', start: '22:10', end: '23:00', label: '저녁 4타임', part: '저녁' }
 ];
+const PART_ICON = { '오전': '☀️', '저녁': '🌙' };
+const partOf = (timeId) => (TIMES.find(t => t.id === timeId) || {}).part;
+const usedParts = () => [...new Set(DAYS.flatMap(d => d.timeIds.map(partOf)))];
+// 상담 일정 카드의 "오전·저녁"·"총 N타임" 문구를 현재 슬롯에 맞춘다
+const syncScheduleText = () => {
+  document.getElementById('consultParts').textContent = usedParts().join('·');
+  document.getElementById('consultTotal').textContent = TOTAL_SLOTS + '타임';
+};
 
 // 총 슬롯 수 (요일별 timeIds 합산)
 let TOTAL_SLOTS = DAYS.reduce((sum, d) => sum + d.timeIds.length, 0);
@@ -689,7 +709,7 @@ try {
         const id = 'd' + i;
         SLOT_DATES[id] = `${p[0]}${String(p[1]).padStart(2, '0')}${String(p[2]).padStart(2, '0')}`;
         DAYS.push({ id, name: dow + '요일', short: dow, date: `${p[1]}월 ${p[2]}일`,
-                    timeIds: d.times.filter(t => TIMES.some(x => x.id === t)) });
+                    timeIds: d.times.filter(t => TIMES.some(x => x.id === t)).sort() });
       });
       TOTAL_SLOTS = DAYS.reduce((sum, d) => sum + d.timeIds.length, 0);
       const f = DAYS[0], l = DAYS[DAYS.length - 1];
@@ -698,6 +718,7 @@ try {
     }
   }
 } catch (e) { /* 폴백: 하드코딩 시즌 유지 */ }
+syncScheduleText();
 
 const STORAGE_KEY = 'consult_student_name';
 const buildSlotId = (dayId, timeId) => `${SLOT_DATES[dayId]}-${timeId}`;
@@ -733,14 +754,22 @@ function render() {
 
   const totalSlots = TOTAL_SLOTS;
   const banner = document.getElementById('allBookedBanner');
-  banner.classList.toggle('show', !isLoading && bookedSlotIds.size >= totalSlots);
+  // 이번 시즌 슬롯의 예약만 센다 — 지난 시즌 예약이 남아 있으면 빈자리가 있어도 '마감' 배너가 뜨던 버그
+  const seasonBooked = DAYS.reduce((n, d) => n + d.timeIds.filter(t => bookedSlotIds.has(buildSlotId(d.id, t))).length, 0);
+  banner.classList.toggle('show', !isLoading && seasonBooked >= totalSlots);
 
   DAYS.forEach(day => {
     const card = document.createElement('div');
     card.className = 'card day-card';
 
+    const dayParts = [...new Set(day.timeIds.map(partOf))];
+    let lastPart = null;
     const slotsHtml = day.timeIds.map(timeId => {
       const time = getTime(timeId);
+      // 오전·저녁이 섞인 날만 구분 라벨 삽입
+      const partHtml = (dayParts.length > 1 && time.part !== lastPart)
+        ? `<div class="slot-part">${PART_ICON[time.part] || ''} ${time.part}</div>` : '';
+      lastPart = time.part;
       const slotId = buildSlotId(day.id, time.id);
       const isBooked = bookedSlotIds.has(slotId);
       const isSelected = selectedSlot === slotId;
@@ -750,7 +779,7 @@ function render() {
       if (isBooked && !isLoading) cls.push('booked');
       const disabled = (isBooked || isLoading) ? 'disabled' : '';
 
-      return `
+      return partHtml + `
         <button class="${cls.join(' ')}" data-slot="${slotId}" ${disabled} type="button">
           <span class="slot-num">${time.label}</span>
           <span class="slot-time">${time.start}</span>
