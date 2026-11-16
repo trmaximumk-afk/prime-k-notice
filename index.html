@@ -207,6 +207,41 @@
   .slot.break .slot-label { color: var(--text-light); font-weight: 500; font-size: 12px; }
   .slot.break .slot-time { color: var(--text-light); font-size: 13px; font-weight: 400; }
 
+  /* ===== DATES (운영 토요일) ===== */
+  .date-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border-top: 1px solid rgba(0,0,0,0.04);
+  }
+  .date-day {
+    width: 98px;
+    flex-shrink: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .date-chips { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--blue-light);
+    color: var(--blue-accent);
+    white-space: nowrap;
+  }
+  .chip.last { background: rgba(217,72,72,0.09); color: var(--red); }
+  .date-note {
+    padding: 12px 20px 18px;
+    font-size: 12.5px;
+    color: var(--text-light);
+    line-height: 1.7;
+    border-top: 1px solid rgba(0,0,0,0.04);
+    word-break: keep-all;
+  }
+
   /* ===== RULES ===== */
   .rule {
     display: flex;
@@ -337,13 +372,24 @@
 <div class="page">
 
   <header class="hero">
-    <div class="badge" id="seasonBadge">2026 · 2학기 중간고사</div>
+    <div class="badge" id="seasonBadge">2026 · 2학기 기말고사</div>
     <p class="hero-brand">프라임K수학</p>
     <h1>시험기간 <em>토요일</em><br>시간표 안내</h1>
-    <p class="sub" id="startSub">고1 · 고2 대상 · 9월 5일(토)부터</p>
+    <p class="sub" id="startSub">고1 · 고2 대상 · 11월 21일(토) ~ 12월 5일(토)</p>
   </header>
 
   <main class="content">
+
+    <!-- 운영 토요일: notice.json의 timetable.groups로 다시 그린다. 아래는 불러오기 실패 때 보이는 값 -->
+    <div class="card" id="dateCard">
+      <div class="card-header" style="padding-bottom:12px"><span class="emoji">📅</span> 운영 토요일</div>
+      <div id="dateRows">
+        <div class="date-row"><span class="date-day">11월 21일(토)</span><span class="date-chips"><span class="chip">호수돈여고</span><span class="chip">성모여고·보문고</span></span></div>
+        <div class="date-row"><span class="date-day">11월 28일(토)</span><span class="date-chips"><span class="chip last">호수돈여고 마지막</span><span class="chip">성모여고·보문고</span></span></div>
+        <div class="date-row"><span class="date-day">12월 5일(토)</span><span class="date-chips"><span class="chip last">성모여고·보문고 마지막</span></span></div>
+      </div>
+      <div class="date-note" id="dateNote">호수돈여고: 12월 1째주 시험<br>성모여고·보문고: 12월 2째주 시험</div>
+    </div>
 
     <div class="card">
       <div class="card-header"><span class="emoji">📋</span> 운영 안내</div>
@@ -455,24 +501,56 @@
 </div>
 
 <script>
-// 시즌 설정: 교적 대시보드(subnap-check)의 notice.json에서 배지·시작일을 읽어온다.
+// 시즌 설정: 교적 대시보드(subnap-check)의 notice.json에서 배지·시작일·학교별 마지막 토요일을 읽어온다.
+// timetable.groups = [{schools:"호수돈여고", until:"2026-11-28", exam:"12월 1째주"}, ...]
 // 실패하면 위 HTML의 하드코딩 값을 그대로 보여준다(폴백).
-(async function(){
-  try{
-    var r = await fetch('https://trmaximumk-afk.github.io/subnap-check/notice.json?t=' + Date.now());
-    if(!r.ok) return;
-    var cfg = await r.json();
-    if(cfg && cfg.season) document.getElementById('seasonBadge').textContent = cfg.season;
-    var st = cfg && cfg.timetable && cfg.timetable.start;
-    if(st){
-      var p = ('' + st).split('-').map(Number);
-      if(p.length === 3 && !p.some(isNaN)){
-        var WD = ['일','월','화','수','목','금','토'];
-        var lb = p[1] + '월 ' + p[2] + '일(' + WD[new Date(p[0], p[1]-1, p[2]).getDay()] + ')';
-        document.getElementById('startSub').textContent = '고1 · 고2 대상 · ' + lb + '부터';
-      }
+(function(){
+  var WD = ['일','월','화','수','목','금','토'];
+  function toDate(s){
+    var p = ('' + (s || '')).split('-').map(Number);
+    if(p.length !== 3 || p.some(isNaN)) return null;
+    return new Date(p[0], p[1]-1, p[2]);
+  }
+  function label(d){ return (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + WD[d.getDay()] + ')'; }
+  function h(s){ return ('' + s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  fetch('https://trmaximumk-afk.github.io/subnap-check/notice.json?t=' + Date.now())
+  .then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(cfg){
+    if(!cfg) return;
+    if(cfg.season) document.getElementById('seasonBadge').textContent = cfg.season;
+    var tt = cfg.timetable || {};
+    var start = toDate(tt.start);
+    if(!start) return;
+    var groups = (tt.groups || []).filter(function(g){ return g && g.schools && toDate(g.until); })
+      .map(function(g){ return { schools: g.schools, until: toDate(g.until), exam: g.exam || '' }; })
+      .sort(function(a, b){ return a.until - b.until; });
+    var sub = document.getElementById('startSub');
+    var card = document.getElementById('dateCard');
+    if(!groups.length){
+      // 학교별 일정이 없는 시즌: 예전처럼 시작일만
+      sub.textContent = '고1 · 고2 대상 · ' + label(start) + '부터';
+      card.style.display = 'none';
+      return;
     }
-  }catch(e){ /* 폴백 */ }
+    var end = groups[groups.length - 1].until;
+    sub.textContent = '고1 · 고2 대상 · ' + label(start) + ' ~ ' + label(end);
+    var rows = '';
+    for(var d = new Date(start), n = 0; d <= end && n < 12; d.setDate(d.getDate() + 7), n++){
+      var chips = groups.filter(function(g){ return g.until >= d; }).map(function(g){
+        var last = g.until - d < 86400000 * 7;   // 이 토요일이 그 학교의 마지막 회차
+        return '<span class="chip' + (last ? ' last' : '') + '">' + h(g.schools) + (last ? ' 마지막' : '') + '</span>';
+      }).join('');
+      rows += '<div class="date-row"><span class="date-day">' + label(d) + '</span><span class="date-chips">' + chips + '</span></div>';
+    }
+    document.getElementById('dateRows').innerHTML = rows;
+    var notes = groups.filter(function(g){ return g.exam; }).map(function(g){ return h(g.schools) + ': ' + h(g.exam) + ' 시험'; });
+    var note = document.getElementById('dateNote');
+    if(notes.length){ note.innerHTML = notes.join('<br>'); note.style.display = ''; }
+    else note.style.display = 'none';
+    card.style.display = '';
+  })
+  .catch(function(){ /* 폴백 */ });
 })();
 </script>
 
