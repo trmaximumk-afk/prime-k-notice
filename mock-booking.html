@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a2744">
+<title>프라임K수학 · 일요일 미니모의고사 신청</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="1월 3일(일) 미니모의고사 신청 · 프라임K수학">
+<meta property="og:description" content="고3 대상 · 오전 10시 입실 · 국어부터 탐구까지 수능 순서 그대로">
+<meta property="og:image" content="https://trmaximumk-afk.github.io/prime-k-notice/og-mock.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://trmaximumk-afk.github.io/prime-k-notice/mock-booking.html">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #2a3d5e;
+    --gold: #d4a843;
+    --gold-light: #f0d68a;
+    --gold-bg: #faf3e0;
+    --cream: #f5f2eb;
+    --mint: #e8f5ec;
+    --mint-dark: #2d8a4e;
+    --blue-light: #e6f0fa;
+    --blue-accent: #3d7db8;
+    --peach: #fff5eb;
+    --peach-accent: #d47a3a;
+    --red: #d94848;
+    --text: #2c2c2c;
+    --text-mid: #555;
+    --text-light: #888;
+    --border: #e5e2da;
+    --card-bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #e2dfd5;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    position: relative;
+  }
+
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, #1e3258 60%, var(--navy-light) 100%);
+    padding: 44px 24px 36px;
+    text-align: center;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 24px;
+    background: var(--cream);
+    border-radius: 24px 24px 0 0;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(212,168,67,0.15);
+    border: 1px solid rgba(212,168,67,0.4);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .hero-brand {
+    color: var(--gold-light);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: 24px; font-weight: 900;
+    line-height: 1.4; word-break: keep-all;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold-light); }
+  .hero .sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px; margin-top: 8px; font-weight: 400;
+  }
+
+  .conn-status {
+    position: absolute;
+    top: 12px; right: 16px;
+    display: flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.3px;
+  }
+  .conn-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #888;
+    transition: background 0.3s;
+  }
+  .conn-dot.connected { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+  .conn-dot.connecting { background: var(--gold); animation: pulse 1.4s infinite; }
+  .conn-dot.error { background: var(--red); }
+  @keyframes pulse { 50% { opacity: 0.4; } }
+
+  .content { padding: 4px 16px 32px; }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 18px 20px 0;
+    font-size: 16px; font-weight: 700; color: var(--navy);
+  }
+  .card-header .emoji { font-size: 20px; flex-shrink: 0; }
+  .card-body { padding: 14px 20px 20px; }
+  .desc {
+    font-size: 14px; line-height: 1.8;
+    color: var(--text-mid); word-break: keep-all;
+  }
+  .desc strong { color: var(--text); font-weight: 600; }
+
+  .form-label {
+    display: block;
+    font-size: 13px; font-weight: 700;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px; font-family: inherit;
+    background: #fafaf7;
+    transition: all 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--navy);
+    background: #fff;
+  }
+
+  .day-card { padding: 0; }
+  .day-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--navy); color: #fff;
+  }
+  .day-name { font-size: 16px; font-weight: 800; color: #fff; }
+  .day-date {
+    font-size: 12px; font-weight: 700;
+    color: var(--gold-light);
+    background: rgba(212,168,67,0.15);
+    padding: 4px 10px; border-radius: 12px;
+  }
+  .slots {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; padding: 16px;
+  }
+  .slot-part {
+    grid-column: 1 / -1;
+    font-size: 13px; font-weight: 800; color: var(--navy);
+    padding: 2px 2px 0;
+  }
+  .slot-part:not(:first-child) { margin-top: 6px; }
+  .slot-btn {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 8px 22px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    position: relative;
+    touch-action: manipulation;
+  }
+  .slot-btn .slot-num {
+    font-size: 11px; font-weight: 700;
+    color: var(--text-light); margin-bottom: 4px;
+  }
+  .slot-btn .slot-time {
+    font-size: 19px; font-weight: 800;
+    color: var(--navy); letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .slot-btn .slot-end {
+    font-size: 11px; color: var(--text-light); margin-top: 3px;
+  }
+  .slot-btn:active:not(.booked):not(.loading) { transform: scale(0.97); }
+  .slot-btn.selected {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 4px 14px rgba(212,168,67,0.4);
+  }
+  .slot-btn.selected .slot-num,
+  .slot-btn.selected .slot-time,
+  .slot-btn.selected .slot-end { color: var(--navy); }
+  .slot-btn.selected::before {
+    content: '✓';
+    position: absolute; top: 6px; right: 8px;
+    width: 22px; height: 22px;
+    background: var(--navy); color: var(--gold);
+    border-radius: 50%;
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slot-btn.booked {
+    background: #f5f5f5; border-color: #e8e8e8;
+    cursor: not-allowed;
+  }
+  .slot-btn.booked .slot-time {
+    color: #c0c0c0; text-decoration: line-through;
+  }
+  .slot-btn.booked .slot-num,
+  .slot-btn.booked .slot-end { color: #c8c8c8; }
+  .slot-btn.booked::after {
+    content: '예약완료';
+    position: absolute;
+    bottom: 6px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px; font-weight: 700;
+    color: var(--red);
+    background: rgba(217,72,72,0.1);
+    padding: 2px 8px; border-radius: 8px;
+    letter-spacing: -0.3px;
+  }
+  .slot-btn.loading {
+    background: #f5f5f5; border-color: #e8e8e8;
+    cursor: wait;
+    pointer-events: none;
+  }
+  .slot-btn.loading .slot-num,
+  .slot-btn.loading .slot-time,
+  .slot-btn.loading .slot-end {
+    color: transparent;
+    background: linear-gradient(90deg, #ddd 0%, #eee 50%, #ddd 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+    border-radius: 4px;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .submit-card {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 18px;
+    padding: 24px 20px;
+    margin-bottom: 16px;
+  }
+  .submit-summary {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .submit-summary-label {
+    font-size: 11px; font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .submit-summary-value {
+    font-size: 16px; font-weight: 700;
+    color: var(--gold-light);
+    word-break: keep-all;
+    text-align: center;
+  }
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 16px; font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:active:not(:disabled) { transform: scale(0.98); }
+  .submit-btn:disabled {
+    background: rgba(212,168,67,0.3);
+    color: rgba(255,255,255,0.5);
+    cursor: not-allowed;
+  }
+  .submit-btn .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(26,39,68,0.3);
+    border-top-color: var(--navy);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .submit-btn.loading .spinner { display: inline-block; }
+  .submit-btn.loading .label { opacity: 0.7; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .notice {
+    background: var(--blue-light);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    font-size: 13px; line-height: 1.75;
+    color: var(--blue-accent);
+  }
+  .notice .notice-title {
+    font-size: 14px; font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .notice ul { margin-left: 18px; }
+  .notice li { margin-bottom: 3px; word-break: keep-all; }
+  .notice strong { color: var(--navy); font-weight: 700; }
+
+  .alert-card {
+    background: var(--gold-bg);
+    border: 2px solid var(--gold);
+    border-left-width: 6px;
+  }
+  .alert-card .card-header { color: #8a6815; }
+  .alert-desc {
+    color: #5c4810 !important;
+    font-weight: 500;
+  }
+  .alert-desc strong {
+    color: var(--peach-accent) !important;
+    font-weight: 800;
+  }
+
+  .banner {
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.6;
+    display: none;
+  }
+  .banner.show { display: block; }
+  .banner.peach {
+    background: var(--peach);
+    border: 2px dashed var(--peach-accent);
+    color: var(--peach-accent);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: flex-end; justify-content: center;
+    z-index: 100;
+    animation: fadeIn 0.2s;
+  }
+  .modal-overlay.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  .modal {
+    background: #fff;
+    width: 100%; max-width: 500px;
+    border-radius: 24px 24px 0 0;
+    padding: 16px 20px calc(32px + env(safe-area-inset-bottom, 0px));
+    animation: slideUp 0.3s;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: #ddd; border-radius: 2px;
+    margin: 0 auto 18px;
+  }
+  .modal-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .modal-icon.success { background: var(--mint); color: var(--mint-dark); }
+  .modal-icon.error { background: rgba(217,72,72,0.12); color: var(--red); }
+  .modal h2 {
+    font-size: 22px; font-weight: 800;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .modal .modal-sub {
+    font-size: 13px; color: var(--text-light);
+    text-align: center; margin-bottom: 20px;
+    word-break: keep-all; line-height: 1.6;
+    white-space: pre-line;
+  }
+  .confirm-info {
+    background: var(--gold-bg);
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .confirm-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0;
+  }
+  .confirm-row .label {
+    font-size: 13px; color: var(--text-mid); font-weight: 600;
+  }
+  .confirm-row .value {
+    font-size: 15px; color: var(--navy); font-weight: 700;
+  }
+
+  .action-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px; font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  .action-btn:active { transform: scale(0.98); }
+  .action-btn.primary { background: var(--navy); color: #fff; }
+  .action-btn.gold { background: var(--gold); color: var(--navy); }
+
+  .toast {
+    position: fixed;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--mint-dark);
+    color: #fff;
+    font-size: 14px; font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 200;
+    pointer-events: none;
+    text-align: center;
+    max-width: 90%; word-break: keep-all;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.warn { background: var(--red); }
+  .toast.info { background: var(--navy); }
+
+  .footer { text-align: center; padding: 8px 20px 40px; }
+  .footer .brand {
+    font-size: 14px; font-weight: 800;
+    color: var(--navy); letter-spacing: -0.3px;
+  }
+  .footer .addr {
+    font-size: 12px; color: var(--text-light);
+    margin-top: 4px; line-height: 1.5;
+  }
+  .footer .phone-link {
+    display: inline-flex;
+    align-items: center; gap: 6px;
+    margin-top: 12px;
+    background: var(--navy); color: #fff;
+    font-size: 13px; font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 28px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .footer .phone-link:active { opacity: 0.7; }
+
+  .field { margin-bottom: 18px; } .field:last-child { margin-bottom: 0; }
+  .tt { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tt td { padding: 9px 0; border-bottom: 1px solid var(--border); color: var(--text-mid); }
+  .tt tr:last-child td { border-bottom: 0; }
+  .tt td:first-child { width: 112px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .tt .rest td { color: var(--text-light); font-size: 13px; } .tt .rest td:first-child { font-weight: 500; color: var(--text-light); }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pick label { position: relative; cursor: pointer; }
+  .pick input { position: absolute; opacity: 0; }
+  .pick span { display: block; text-align: center; padding: 15px 8px; border: 2px solid var(--border); border-radius: 12px; background: #fafaf7; font-size: 15px; font-weight: 700; color: var(--navy); }
+  .pick input:checked + span { background: var(--gold); border-color: var(--gold); }
+  .pick input:focus-visible + span { outline: 3px solid var(--blue-accent); outline-offset: 2px; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.8); margin-bottom: 16px; word-break: keep-all; }
+  .agree input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; accent-color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="badge">2027 · 제1회</div>
+    <p class="hero-brand">프라임K수학</p>
+    <h1>1월 3일 <em>일요일</em><br>미니모의고사 신청</h1>
+    <p class="sub">올해 고3 대상</p>
+  </header>
+  <main class="content">
+    <div class="card">
+      <div class="card-header">수능 순서 그대로, 짧게 한 번</div>
+      <div class="card-body"><p class="desc">
+        국어부터 탐구까지 수능과 같은 순서로 보는 <strong>미니모의고사</strong>입니다.
+        문항 수와 시간을 줄여 <strong>오전 10시에 시작해 오후 3시 4분</strong>에 끝납니다.
+        지금 실력을 확인하고 겨울 공부 순서를 정하는 데 씁니다.
+      </p></div>
+    </div>
+    <div class="card">
+      <div class="card-header">시간표</div>
+      <div class="card-body"><table class="tt">
+        <tr><td>10:00~10:15</td><td>입실 완료</td></tr>
+        <tr><td>10:15~10:55</td><td>국어 24문항</td></tr>
+        <tr><td>11:10~11:50</td><td>수학 16문항</td></tr>
+        <tr class="rest"><td>11:50~12:50</td><td>점심시간</td></tr>
+        <tr><td>13:00~13:50</td><td>영어 32문항 (듣기 8문항)</td></tr>
+        <tr><td>14:05~14:20</td><td>한국사 10문항</td></tr>
+        <tr><td>14:22~14:42</td><td>통합사회 13문항</td></tr>
+        <tr><td>14:44~15:04</td><td>통합과학 13문항</td></tr>
+      </table></div>
+    </div>
+    <form id="f" novalidate>
+    <div class="card">
+      <div class="card-header">신청 정보</div>
+      <div class="card-body">
+        <div class="field"><label class="form-label" for="nm">이름</label>
+          <input id="nm" class="form-input" autocomplete="name" maxlength="20" placeholder="학생 이름"></div>
+        <div class="field"><label class="form-label" for="sc">학교</label>
+          <input id="sc" class="form-input" maxlength="40" placeholder="예: 호수돈여고"></div>
+        <div class="field"><label class="form-label" for="ph">연락처</label>
+          <input id="ph" class="form-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></div>
+        <div class="field" role="radiogroup" aria-labelledby="mathLb"><div class="form-label" id="mathLb">수학 시험지</div>
+          <div class="pick">
+            <label><input type="radio" name="math" value="상"><span>난이도 상</span></label>
+            <label><input type="radio" name="math" value="하"><span>난이도 하</span></label>
+          </div></div>
+        <div class="field"><label class="form-label" for="q">하고 싶은 말 (선택)</label>
+          <input id="q" class="form-input" maxlength="300" placeholder="늦게 오거나 일찍 가야 하면 적어 주세요"></div>
+      </div>
+    </div>
+    <div class="submit-card">
+      <label class="agree"><input type="checkbox" id="ok"><span>시험 접수와 연락을 위해 이름·학교·연락처를 받는 데 동의합니다. 2027년 1월 31일까지 보관하고 지웁니다.</span></label>
+      <button class="submit-btn" id="go" type="submit"><span class="spinner"></span><span class="label">미니모의고사 신청하기</span></button>
+    </div>
+    </form>
+    <div class="notice">
+      <div class="notice-title">안내</div>
+      <ul>
+        <li>장소는 <strong>프라임K수학</strong>(목동 금호한사랑아파트 106동)입니다.</li>
+        <li><strong>컴퓨터용 사인펜, 샤프, 지우개</strong>를 챙겨 오세요.</li>
+        <li>같은 이름과 연락처로 다시 신청하면 새 내용으로 바뀝니다.</li>
+        <li>취소하거나 궁금한 점은 <strong>010-6408-7421</strong>로 문자 주세요.</li>
+      </ul>
+    </div>
+  </main>
+  <footer class="footer">
+    <p class="brand">프라임K수학</p>
+    <p class="addr">목동 금호한사랑아파트 106동</p>
+    <a href="tel:010-6408-7421" class="phone-link">문의 010-6408-7421</a>
+  </footer>
+</div>
+<div class="modal-overlay" id="done" role="dialog" aria-modal="true" aria-labelledby="doneT"><div class="modal">
+  <div class="modal-handle"></div><div class="modal-icon success">✓</div>
+  <h2 id="doneT">신청 완료</h2><p class="modal-sub">일요일 오전 10시까지 와 주세요.</p>
+  <div class="confirm-info">
+    <div class="confirm-row"><span class="label">이름</span><span class="value" id="dN"></span></div>
+    <div class="confirm-row"><span class="label">시험</span><span class="value">1월 3일(일) 10:00</span></div>
+    <div class="confirm-row"><span class="label">수학</span><span class="value" id="dM"></span></div>
+  </div><button class="action-btn gold" id="dX" type="button">확인</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const EXAM = '2027-01-03';   // 다음 회차에 쓸 때: 이 날짜와 위 글자(회차·날짜)를 함께 바꾼다
+const CLOSE = new Date(EXAM + 'T10:00:00+09:00');
+const SB = 'https://szyexqqofdtlfgeuvsub.supabase.co', KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6eWV4cXFvZmR0bGZnZXV2c3ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMjQyMzMsImV4cCI6MjA5NzcwMDIzM30.iTz8HPo-qEGSKRQHQObkKeu5OuveJtldzKtciqxpZTI";
+const $ = id => document.getElementById(id);
+let busy = false, tm;
+function toast(m, warn) { const t = $('toast'); t.textContent = m; t.className = 'toast show' + (warn ? ' warn' : ''); clearTimeout(tm); tm = setTimeout(() => t.classList.remove('show'), 3200); }
+function label(s) { document.querySelector('#go .label').textContent = s; }
+function closed() { $('go').disabled = true; label('신청이 마감되었습니다'); }
+if (Date.now() >= CLOSE) closed();
+$('ph').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length > 7 ? d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; });
+$('dX').onclick = () => $('done').classList.remove('show');
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); if (busy) return;
+  const name = $('nm').value.trim(), school = $('sc').value.trim(), phone = $('ph').value.replace(/\D/g, '');
+  const math = (document.querySelector('[name=math]:checked') || {}).value;
+  const need = (m, el) => { toast(m, true); if (el) el.focus(); };
+  if (!name) return need('이름을 적어 주세요', $('nm'));
+  if (!school) return need('학교를 적어 주세요', $('sc'));
+  if (!/^01\d{8,9}$/.test(phone)) return need('연락처를 확인해 주세요', $('ph'));
+  if (!math) return need('수학 난이도를 골라 주세요', document.querySelector('[name=math]'));
+  if (!$('ok').checked) return need('개인정보 동의에 체크해 주세요', $('ok'));
+  busy = true; $('go').disabled = true; $('go').classList.add('loading'); label('신청 중');
+  let r;
+  try {
+    r = await (await fetch(SB + '/rest/v1/rpc/primek_mock_apply', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p: { exam_date: EXAM, student_name: name, school, phone, math_level: math, question: $('q').value.trim(), consent: true } }) })).json();
+  } catch (x) { r = null; }
+  busy = false; $('go').disabled = false; $('go').classList.remove('loading'); label('미니모의고사 신청하기');
+  if (r && r.ok) { $('toast').classList.remove('show'); $('dN').textContent = name; $('dM').textContent = '난이도 ' + math; $('done').classList.add('show'); $('dX').focus(); return; }
+  if (r && r.error === 'closed') { closed(); return toast('신청이 마감되었습니다', true); }
+  toast('신청이 되지 않았습니다. 010-6408-7421로 문자 주세요', true);
+});
+</script>
+</body>
+</html>
