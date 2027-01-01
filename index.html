@@ -514,7 +514,7 @@
   function label(d){ return (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + WD[d.getDay()] + ')'; }
   function h(s){ return ('' + s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  fetch('https://trmaximumk-afk.github.io/subnap-check/notice.json?t=' + Date.now())
+  fetch('https://primek-dashboard.vercel.app/notice.json?t=' + Date.now())
   .then(function(r){ return r.ok ? r.json() : null; })
   .then(function(cfg){
     if(!cfg) return;

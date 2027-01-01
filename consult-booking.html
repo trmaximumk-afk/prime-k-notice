@@ -695,7 +695,7 @@ const ymdParts = (s) => {
 try {
   const opt = {};
   if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opt.signal = AbortSignal.timeout(4000);
-  const res = await fetch('https://trmaximumk-afk.github.io/subnap-check/notice.json?t=' + Date.now(), opt);
+  const res = await fetch('https://primek-dashboard.vercel.app/notice.json?t=' + Date.now(), opt);
   if (res.ok) {
     const cfg = await res.json();
     if (cfg && cfg.season) document.getElementById('seasonBadge').textContent = cfg.season;
